@@ -1,0 +1,62 @@
+time="2026-12-02T12:56:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:38Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:41Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:44Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:47Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:50Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:53Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:56:56Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:38Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:41Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:44Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:47Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:50Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:57:53Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:hold}
+    ✓ 'max>=0' max=1m0s
+
+    http_req_failed{phase:hold}
+    ✓ 'rate>=0' rate=100.00%
+
+    http_reqs{phase:hold}
+    ✓ 'count>=0' count=9
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 19      0.129247/s
+    checks_succeeded...................: 0.00%   0 out of 19
+    checks_failed......................: 100.00% 19 out of 19
+
+    ✗ status 404
+      ↳  0% — ✓ 0 / ✗ 19
+
+    HTTP
+    http_req_duration...............................: avg=1m0s min=59.99s med=1m0s p(90)=1m0s p(95)=1m0s p(99)=1m0s max=1m0s
+      { phase:hold }................................: avg=1m0s min=59.99s med=1m0s p(90)=1m0s p(95)=1m0s p(99)=1m0s max=1m0s
+    http_req_failed.................................: 100.00% 19 out of 19
+      { phase:hold }................................: 100.00% 9 out of 9
+    http_reqs.......................................: 19      0.129247/s
+      { phase:hold }................................: 9       0.061222/s
+
+    EXECUTION
+    iteration_duration..............................: avg=1m0s min=1m0s   med=1m0s p(90)=1m0s p(95)=1m0s p(99)=1m0s max=1m0s
+    iterations......................................: 19      0.129247/s
+    vus.............................................: 1       min=0        max=10
+    vus_max.........................................: 10      min=10       max=10
+
+    NETWORK
+    data_received...................................: 0 B     0 B/s
+    data_sent.......................................: 7.1 kB  48 B/s
+
+
+

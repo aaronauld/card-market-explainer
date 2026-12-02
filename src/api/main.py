@@ -2,6 +2,7 @@
 import secrets
 import threading
 
+import anyio.to_thread
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import APIKeyHeader
 
@@ -25,6 +26,18 @@ llm = Claude()
 
 settings = read_env()
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+@app.on_event("startup")
+async def set_thread_limit():
+    """How many requests can run at once. `explain` is a plain function, so each request
+    holds one worker thread for its whole run (about 11 s, mostly waiting on Claude).
+    Starlette's default is 40 threads, which load tests showed caps throughput at
+    40 / 11 s = about 3.7 requests per second while the CPU is mostly idle.
+    Raise THREAD_LIMIT only with care: the budget check runs before a request and the
+    spend is recorded after it, so N requests in flight can overshoot the daily limit."""
+    limiter = anyio.to_thread.current_default_thread_limiter()
+    limiter.total_tokens = int(settings.get("THREAD_LIMIT", 40))
+
 
 spend_lock = threading.Lock()
 spend = {"day": None, "dollars": 0.0}

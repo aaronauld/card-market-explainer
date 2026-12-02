@@ -1,0 +1,25 @@
+# Adds a load-test copy of the API next to the real one. Use from the project root:
+#   docker compose -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml up -d --build api-loadtest
+# It shares the real database, has no Claude or Voyage keys (mock_main refuses to start
+# if they are set), and listens only on the server's localhost, port 8002.
+services:
+  api-loadtest:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      ANTHROPIC_API_KEY: ""
+      VOYAGE_API_KEY: ""
+      # Worker threads for the API (src/api/main.py). Unset = Starlette's default of 40,
+      # as in the baseline run. The "after" run sets THREAD_LIMIT=512 when starting this service.
+      THREAD_LIMIT: ${THREAD_LIMIT:-40}
+    command: ["uvicorn", "loadtest.mock_main:app", "--host", "0.0.0.0", "--port", "8000"]
+    volumes:
+      - ./loadtest:/app/loadtest:ro
+    cap_add:
+      - SYS_PTRACE   # lets py-spy read the process's stacks during diagnosis
+    ports:
+      - "127.0.0.1:8002:8000"
+    depends_on:
+      - db

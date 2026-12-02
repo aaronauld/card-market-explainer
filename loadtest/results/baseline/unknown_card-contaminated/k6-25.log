@@ -1,0 +1,58 @@
+time="2026-12-02T12:59:25Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:26Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:27Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:28Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:29Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:31Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:32Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:33Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:34Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:35Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:37Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:38Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:39Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+time="2026-12-02T12:59:40Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:8002/explain\": request timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{phase:hold}
+    ✓ 'max>=0' max=16.82s
+
+    http_req_failed{phase:hold}
+    ✓ 'rate>=0' rate=0.00%
+
+    http_reqs{phase:hold}
+    ✓ 'count>=0' count=1063
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 1088   12.068185/s
+    checks_succeeded...................: 98.71% 1074 out of 1088
+    checks_failed......................: 1.28%  14 out of 1088
+
+    ✗ status 404
+      ↳  98% — ✓ 1074 / ✗ 14
+
+    HTTP
+    http_req_duration.......................................................: avg=1.71s    min=103.69ms med=325.03ms p(90)=364.64ms p(95)=379.32ms p(99)=59.99s max=1m0s  
+      { expected_response:true }............................................: avg=951.43ms min=103.69ms med=324.64ms p(90)=362.86ms p(95)=374.16ms p(99)=25.24s max=59.89s
+      { phase:hold }........................................................: avg=402.94ms min=103.69ms med=324.29ms p(90)=361.76ms p(95)=371.18ms p(99)=4.23s  max=16.82s
+    http_req_failed.........................................................: 1.28%  14 out of 1088
+      { phase:hold }........................................................: 0.00%  0 out of 1063
+    http_reqs...............................................................: 1088   12.068185/s
+      { phase:hold }........................................................: 1063   11.790883/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=1.71s    min=103.97ms med=325.27ms p(90)=364.9ms  p(95)=379.58ms p(99)=1m0s   max=1m0s  
+    iterations..............................................................: 1088   12.068185/s
+    vus.....................................................................: 25     min=0          max=25
+    vus_max.................................................................: 25     min=25         max=25
+
+    NETWORK
+    data_received...........................................................: 191 kB 2.1 kB/s
+    data_sent...............................................................: 400 kB 4.4 kB/s
+
+
+

@@ -1,0 +1,191 @@
+time="2026-12-02T13:45:45Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.3s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 9.62kB 0.0s done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [api-loadtest 3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [api-loadtest 5/6] COPY src ./src
+#9 DONE 0.1s
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 DONE 0.1s
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers 0.1s done
+#11 exporting manifest sha256:ca08a3e78250a5323c9f4758033a48a7295b2e0726a8264bb5275631c11f4970
+#11 exporting manifest sha256:ca08a3e78250a5323c9f4758033a48a7295b2e0726a8264bb5275631c11f4970 0.0s done
+#11 exporting config sha256:9a710c94dac9d060057e383ee0c146d6d21b742735d8dd9109033813a0ff94a2 0.0s done
+#11 exporting attestation manifest sha256:2f84f7b7dd98c370134f019be4344fa4e9b5731328f14c4a5330bf7a73132ed6 0.0s done
+#11 exporting manifest list sha256:527ab56eb464c0bf86f3d1cedbf376cd83a5c4d649dd71755ce5d2c26c1cce2e 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest 0.1s done
+#11 DONE 0.3s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-db-1  Running
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+api-loadtest THREAD_LIMIT=512
+== explain at 10 VUs (ramp 30s, hold 3m)
+== explain at 25 VUs (ramp 30s, hold 3m)
+== explain at 50 VUs (ramp 30s, hold 3m)
+== explain at 100 VUs (ramp 30s, hold 3m)
+== explain at 250 VUs (ramp 30s, hold 3m)
+== explain at 500 VUs (ramp 30s, hold 3m)
+time="2026-12-02T14:13:10Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.3s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 5.88kB 0.0s done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [api-loadtest 3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [api-loadtest 5/6] COPY src ./src
+#9 CACHED
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 CACHED
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:ca08a3e78250a5323c9f4758033a48a7295b2e0726a8264bb5275631c11f4970 done
+#11 exporting config sha256:9a710c94dac9d060057e383ee0c146d6d21b742735d8dd9109033813a0ff94a2 done
+#11 exporting attestation manifest sha256:219dfd2da327aefb1e54d5820f1e982ee76c1a4e2754c5ab4b64fc0db3ed5027 0.0s done
+#11 exporting manifest list sha256:86c66311da0860c4c46fa50a85e29e596b6b64c10ba2ca83a88d7401323fcf92
+#11 exporting manifest list sha256:86c66311da0860c4c46fa50a85e29e596b6b64c10ba2ca83a88d7401323fcf92 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-db-1  Running
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+api-loadtest THREAD_LIMIT=512
+== unknown_card at 10 VUs (ramp 30s, hold 1m)
+== unknown_card at 25 VUs (ramp 30s, hold 1m)
+== unknown_card at 50 VUs (ramp 30s, hold 1m)
+== unknown_card at 100 VUs (ramp 30s, hold 1m)
+== unknown_card at 250 VUs (ramp 30s, hold 1m)
+== unknown_card at 500 VUs (ramp 30s, hold 1m)
+time="2026-12-02T14:25:35Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.2s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 5.88kB done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [api-loadtest 5/6] COPY src ./src
+#7 CACHED
+
+#8 [api-loadtest 3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [api-loadtest 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 CACHED
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:ca08a3e78250a5323c9f4758033a48a7295b2e0726a8264bb5275631c11f4970 done
+#11 exporting config sha256:9a710c94dac9d060057e383ee0c146d6d21b742735d8dd9109033813a0ff94a2 done
+#11 exporting attestation manifest sha256:7443728af78d5894a1efb701cabe804519e0c98bc645d09c7c947310acaed75a 0.0s done
+#11 exporting manifest list sha256:1d2456bd9973767f7fe804fe219074943dfe780dc91ad893624913b809a3f799
+#11 exporting manifest list sha256:1d2456bd9973767f7fe804fe219074943dfe780dc91ad893624913b809a3f799 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-db-1  Running
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+api-loadtest THREAD_LIMIT=512
+== health at 10 VUs (ramp 30s, hold 1m)
+== health at 25 VUs (ramp 30s, hold 1m)
+== health at 50 VUs (ramp 30s, hold 1m)
+== health at 100 VUs (ramp 30s, hold 1m)
+== health at 250 VUs (ramp 30s, hold 1m)
+== health at 500 VUs (ramp 30s, hold 1m)
+ALLDONE

@@ -1,0 +1,198 @@
+[
+ {
+  "question": "Why did Roaring Moon ex from Paradox Rift jump in price in late August 2024?",
+  "card_id": "sv04-124",
+  "variant": "holo",
+  "move_date": "2024-08-18",
+  "condition": "good"
+ },
+ {
+  "question": "What made Avery from Chilling Reign (187) shoot up in price in November 2023?",
+  "card_id": "swsh6-187",
+  "variant": "holo",
+  "move_date": "2023-11-15",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Regidrago VSTAR (Silver Tempest) go up in mid-June 2024?",
+  "card_id": "swsh12-136",
+  "variant": "holo",
+  "move_date": "2024-06-11",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Dark Patch from Lost Origin (216) spike in late October and early November 2023?",
+  "card_id": "swsh11-216",
+  "variant": "holo",
+  "move_date": "2023-10-19",
+  "condition": "good"
+ },
+ {
+  "question": "What caused Energy Switch from Silver Tempest (212) to rise in November 2023?",
+  "card_id": "swsh12-212",
+  "variant": "holo",
+  "move_date": "2023-11-03",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Regieleki VMAX from Silver Tempest (198) jump in early April 2023?",
+  "card_id": "swsh12-198",
+  "variant": "holo",
+  "move_date": "2023-04-02",
+  "condition": "good"
+ },
+ {
+  "question": "What made Exp. Share from Battle Styles (180) double in April 2023?",
+  "card_id": "swsh5-180",
+  "variant": "holo",
+  "move_date": "2023-04-03",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Worker from Silver Tempest (195) climb in late March 2023?",
+  "card_id": "swsh12-195",
+  "variant": "holo",
+  "move_date": "2023-03-28",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Gardevoir from Chilling Reign (61) briefly spike at the start of April 2023?",
+  "card_id": "swsh6-61",
+  "variant": "holo",
+  "move_date": "2023-04-01",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Scoop Up Net from Rebel Clash drop in price in March 2023?",
+  "card_id": "swsh2-165",
+  "variant": "normal",
+  "move_date": "2023-03-13",
+  "condition": "good"
+ },
+ {
+  "question": "What made Aurora Energy from Sword & Shield fall in March 2023?",
+  "card_id": "swsh1-186",
+  "variant": "normal",
+  "move_date": "2023-03-13",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Capture Energy from Rebel Clash lose most of its value in spring 2023?",
+  "card_id": "swsh2-171",
+  "variant": "normal",
+  "move_date": "2023-03-13",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Twin Energy from Rebel Clash get cheaper in March 2023?",
+  "card_id": "swsh2-174",
+  "variant": "normal",
+  "move_date": "2023-03-13",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Training Court from Rebel Clash lose value in spring 2023?",
+  "card_id": "swsh2-169",
+  "variant": "normal",
+  "move_date": "2023-03-13",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Aerodactyl from Fossil jump in mid-April 2023?",
+  "card_id": "base3-16",
+  "variant": "normal",
+  "move_date": "2023-04-10",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Inteleon VMAX from Fusion Strike nearly triple in early July 2023?",
+  "card_id": "swsh8-79",
+  "variant": "holo",
+  "move_date": "2023-07-03",
+  "condition": "good"
+ },
+ {
+  "question": "What pushed up the price of Inteleon V from Fusion Strike in July 2023?",
+  "card_id": "swsh8-78",
+  "variant": "holo",
+  "move_date": "2023-07-03",
+  "condition": "good"
+ },
+ {
+  "question": "Why did the Yveltal illustration rare from Paradox Rift go up in mid-June 2024?",
+  "card_id": "sv04-205",
+  "variant": "holo",
+  "move_date": "2024-06-17",
+  "condition": "good"
+ },
+ {
+  "question": "Why did the regular Dark Patch from Astral Radiance get more expensive in late October 2023?",
+  "card_id": "swsh10-139",
+  "variant": "normal",
+  "move_date": "2023-10-16",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Dark Patch from Lost Origin (216) go up again in late August 2024?",
+  "card_id": "swsh11-216",
+  "variant": "holo",
+  "move_date": "2024-08-18",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Earthen Vessel from Paradox Rift spike after the 2024 World Championships?",
+  "card_id": "sv04-163",
+  "variant": "normal",
+  "move_date": "2024-08-18",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Regidrago VSTAR from Silver Tempest roughly double in price in early August 2024?",
+  "card_id": "swsh12-136",
+  "variant": "holo",
+  "move_date": "2024-08-04",
+  "condition": "good"
+ },
+ {
+  "question": "Why did the alternate-art Regidrago V from Silver Tempest (183) spike in August 2024?",
+  "card_id": "swsh12-183",
+  "variant": "holo",
+  "move_date": "2024-08-04",
+  "condition": "nearmint"
+ },
+ {
+  "question": "Why did Hisuian Electrode V from Lost Origin go up in November 2023?",
+  "card_id": "swsh11-172",
+  "variant": "holo",
+  "move_date": "2023-11-08",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Scoop Up Net from Rebel Clash jump in price in March 2023?",
+  "card_id": "swsh2-165",
+  "variant": "normal",
+  "move_date": "2023-03-13",
+  "condition": "good"
+ },
+ {
+  "question": "Why did Regidrago VSTAR from Silver Tempest lose about half its value in late August and early September 2024?",
+  "card_id": "swsh12-136",
+  "variant": "holo",
+  "move_date": "2024-08-26",
+  "condition": "good"
+ },
+ {
+  "question": "Why did the Magma Basin from Brilliant Stars (185) go up in late November 2023?",
+  "card_id": "swsh9-185",
+  "variant": "holo",
+  "move_date": "2023-11-19",
+  "condition": "good"
+ },
+ {
+  "question": "Why did the regular Regidrago V from Silver Tempest (135) go up in August 2024?",
+  "card_id": "swsh12-135",
+  "variant": "holo",
+  "move_date": "2024-08-05",
+  "condition": "nearmint"
+ }
+]
