@@ -30,6 +30,19 @@ Measured on 28 labelled price moves and 62 event documents, using Claude Opus 5.
 
 **Limits:** 28 questions is small, as one question moves fact recall by about 3.6 points. The documents and distractors were written for this eval, so the size of the gap is specific to this corpus. Fact recall is judged by Claude.
 
+### Load test
+
+k6 against the API on its EC2 `t4g.small`, with Claude and Voyage replaced by stubs that wait as long as the real calls did (10.8 s per request). One run per configuration. Full results, caveats and commands are in [loadtest/RESULTS.md](loadtest/RESULTS.md).
+
+| `/explain` | Default 40 worker threads | `THREAD_LIMIT=512` |
+|---|---|---|
+| Breaking point (p95 more than 2 s above the stubs, or >1% errors) | 50 concurrent users | 500 concurrent users |
+| Highest throughput with 0 errors | 3.70 req/s | 22.97 req/s |
+| p95 at 100 concurrent users | 27.71 s | 10.85 s |
+
+- py-spy showed all 40 default worker threads waiting on the model while CPU sat at about 11%.
+- At 500 users the server ran out of memory, and Postgres refused connections because each query opens a new one.
+
 ## How it works
 
 - **Hand-written, no LangChain or similar framework:** BM25, Voyage embeddings in pgvector, Reciprocal Rank Fusion, citations, and an agent loop in which Claude chooses when to look up prices and search documents.

@@ -43,3 +43,4 @@ Python, FastAPI, Postgres with pgvector (Docker Compose). Thin React UI later.
 - `data/events/`, `data/prices/` (prices are git-ignored)
 - `docs/` data notes and eval questions
 - `scripts/` one-off utilities
+- `loadtest/` k6 load tests against a copy of the API with Claude and Voyage stubbed (`mock_main.py`); results, commands and caveats in `loadtest/RESULTS.md`
