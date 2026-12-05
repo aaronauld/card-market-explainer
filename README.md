@@ -42,6 +42,7 @@ k6 against the API on its EC2 `t4g.small`, with Claude and Voyage replaced by st
 
 - py-spy showed all 40 default worker threads waiting on the model while CPU sat at about 11%.
 - At 500 users the server ran out of memory, and Postgres refused connections because each query opens a new one.
+- A shared pool of 20 Postgres connections cut connection refusals from 402 to 0. It took a database-lookup endpoint from 118.42 to 544.00 req/s, and that endpoint stayed under the threshold up to 500 users. `/explain` at 500 users still runs out of memory.
 
 ## How it works
 

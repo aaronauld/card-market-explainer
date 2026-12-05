@@ -1,0 +1,275 @@
+time="2026-12-05T05:35:31Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.2s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 139.56kB 0.0s done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [api-loadtest 3/6] COPY requirements.txt .
+#7 DONE 0.1s
+
+#8 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 3.012 Collecting anthropic (from -r requirements.txt (line 2))
+#8 3.112   Downloading anthropic-2.17.0-py3-none-any.whl.metadata (3.6 kB)
+#8 3.200 Collecting fastapi (from -r requirements.txt (line 3))
+#8 3.226   Downloading fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+#8 3.287 Collecting uvicorn (from -r requirements.txt (line 4))
+#8 3.313   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#8 3.348 Collecting psycopg[binary,pool] (from -r requirements.txt (line 1))
+#8 3.374   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#8 3.597 Collecting psycopg-binary==3.3.9 (from psycopg[binary,pool]->-r requirements.txt (line 1))
+#8 3.624   Downloading psycopg_binary-3.3.9-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#8 3.652 Collecting psycopg-pool (from psycopg[binary,pool]->-r requirements.txt (line 1))
+#8 3.678   Downloading psycopg_pool-3.3.3-py3-none-any.whl.metadata (2.8 kB)
+#8 3.713 Collecting anyio<5,>=4.1.0 (from anthropic->-r requirements.txt (line 2))
+#8 3.739   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 3.766 Collecting docstring-parser<1,>=0.15 (from anthropic->-r requirements.txt (line 2))
+#8 3.792   Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+#8 3.821 Collecting httpx2<3,>=2.0.0 (from anthropic->-r requirements.txt (line 2))
+#8 3.846   Downloading httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+#8 3.980 Collecting jiter<1,>=0.4.0 (from anthropic->-r requirements.txt (line 2))
+#8 4.008   Downloading jiter-0.19.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (5.2 kB)
+#8 4.045 Collecting opentelemetry-api<2,>=1.1.0 (from anthropic->-r requirements.txt (line 2))
+#8 4.070   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#8 4.207 Collecting pydantic<3,>=1.10.0 (from anthropic->-r requirements.txt (line 2))
+#8 4.233   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 4.300 Collecting sniffio<2,>=1 (from anthropic->-r requirements.txt (line 2))
+#8 4.326   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#8 4.357 Collecting typing-extensions<5,>=4.14 (from anthropic->-r requirements.txt (line 2))
+#8 4.383   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 4.413 Collecting idna>=2.8 (from anyio<5,>=4.1.0->anthropic->-r requirements.txt (line 2))
+#8 4.439   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#8 4.471 Collecting httpcore2==2.18.0 (from httpx2<3,>=2.0.0->anthropic->-r requirements.txt (line 2))
+#8 4.497   Downloading httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+#8 4.528 Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->anthropic->-r requirements.txt (line 2))
+#8 4.553   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#8 4.580 Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.0.0->anthropic->-r requirements.txt (line 2))
+#8 4.606   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 4.634 Collecting annotated-types>=0.6.0 (from pydantic<3,>=1.10.0->anthropic->-r requirements.txt (line 2))
+#8 4.660   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 5.474 Collecting pydantic-core==2.50.5 (from pydantic<3,>=1.10.0->anthropic->-r requirements.txt (line 2))
+#8 5.502   Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#8 5.528 Collecting typing-inspection>=0.4.4 (from pydantic<3,>=1.10.0->anthropic->-r requirements.txt (line 2))
+#8 5.553   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 5.593 Collecting starlette>=1.6.0 (from fastapi->-r requirements.txt (line 3))
+#8 5.619   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#8 5.651 Collecting annotated-doc>=0.0.2 (from fastapi->-r requirements.txt (line 3))
+#8 5.677   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#8 5.711 Collecting click>=7.0 (from uvicorn->-r requirements.txt (line 4))
+#8 5.737   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 5.773 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#8 5.824 Downloading psycopg_binary-3.3.9-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.1 MB)
+#8 5.900    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 56.4 MB/s  0:00:00
+#8 5.926 Downloading anthropic-2.17.0-py3-none-any.whl (2.9 MB)
+#8 5.935    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 400.9 MB/s  0:00:00
+#8 5.962 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 5.988 Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+#8 6.013 Downloading httpx2-2.18.0-py3-none-any.whl (99 kB)
+#8 6.039 Downloading httpcore2-2.18.0-py3-none-any.whl (87 kB)
+#8 6.066 Downloading jiter-0.19.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (338 kB)
+#8 6.093 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#8 6.119 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 6.146 Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#8 6.154    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 398.0 MB/s  0:00:00
+#8 6.180 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#8 6.206 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 6.232 Downloading fastapi-0.165.1-py3-none-any.whl (159 kB)
+#8 6.258 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#8 6.284 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#8 6.310 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 6.336 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 6.362 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 6.388 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#8 6.414 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#8 6.439 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#8 6.465 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 6.491 Downloading psycopg_pool-3.3.3-py3-none-any.whl (40 kB)
+#8 6.838 Installing collected packages: typing-extensions, truststore, sniffio, psycopg-binary, psycopg, jiter, idna, h11, docstring-parser, click, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, psycopg-pool, opentelemetry-api, httpcore2, anyio, starlette, pydantic, httpx2, fastapi, anthropic
+#8 12.07 
+#8 12.07 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anthropic-2.17.0 anyio-4.16.0 click-8.5.1 docstring-parser-0.18.0 fastapi-0.165.1 h11-0.16.0 httpcore2-2.18.0 httpx2-2.18.0 idna-3.21 jiter-0.19.0 opentelemetry-api-1.46.1 psycopg-3.3.9 psycopg-binary-3.3.9 psycopg-pool-3.3.3 pydantic-2.14.4 pydantic-core-2.50.5 sniffio-1.3.1 starlette-1.10.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#8 12.07 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 12.07 
+#8 12.07 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#8 12.07 [notice] To update, run: pip install --upgrade pip
+#8 DONE 12.6s
+
+#9 [api-loadtest 5/6] COPY src ./src
+#9 DONE 0.1s
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 DONE 0.0s
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers
+#11 exporting layers 3.3s done
+#11 exporting manifest sha256:9667d9eed065aaa1ddae33897d4e76faca86638ed0a5889ab06eeeb99cfeb23a 0.0s done
+#11 exporting config sha256:4c2167c72a5fefcee5a7a494dcbb6838eac66a7e48a99ab27efd5209284437bf 0.0s done
+#11 exporting attestation manifest sha256:e627a3c11912a9f3c391524cdba1d154a303552a077966b9a1522430b2fb17cb 0.0s done
+#11 exporting manifest list sha256:32dfa7918ed9b7947249534b6fa2a7431b46ce98fb0e2a4cd90f6aa2f81b134d 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest
+#11 unpacking to docker.io/library/app-api-loadtest:latest 1.7s done
+#11 DONE 5.1s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-db-1  Starting
+ Container app-db-1  Started
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+api-loadtest THREAD_LIMIT=512
+== explain at 10 VUs (ramp 30s, hold 3m)
+== explain at 25 VUs (ramp 30s, hold 3m)
+== explain at 50 VUs (ramp 30s, hold 3m)
+== explain at 100 VUs (ramp 30s, hold 3m)
+== explain at 250 VUs (ramp 30s, hold 3m)
+== explain at 500 VUs (ramp 30s, hold 3m)
+time="2026-12-05T06:01:11Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.3s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 5.91kB 0.0s done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [api-loadtest 3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#8 CACHED
+
+#9 [api-loadtest 5/6] COPY src ./src
+#9 CACHED
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 CACHED
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:9667d9eed065aaa1ddae33897d4e76faca86638ed0a5889ab06eeeb99cfeb23a done
+#11 exporting config sha256:4c2167c72a5fefcee5a7a494dcbb6838eac66a7e48a99ab27efd5209284437bf done
+#11 exporting attestation manifest sha256:989c2dc843ecf02335f2827bbef895ee4b5ef6fa9c2dbe24e0daac008f7103ae 0.0s done
+#11 exporting manifest list sha256:73de53a36533102c70705a8e423db2e2d5515469a9e923217bd1c0a9a8c30a71
+#11 exporting manifest list sha256:73de53a36533102c70705a8e423db2e2d5515469a9e923217bd1c0a9a8c30a71 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-db-1  Running
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+api-loadtest THREAD_LIMIT=512
+== unknown_card at 10 VUs (ramp 30s, hold 1m)
+== unknown_card at 25 VUs (ramp 30s, hold 1m)
+== unknown_card at 50 VUs (ramp 30s, hold 1m)
+== unknown_card at 100 VUs (ramp 30s, hold 1m)
+== unknown_card at 250 VUs (ramp 30s, hold 1m)
+== unknown_card at 500 VUs (ramp 30s, hold 1m)
+time="2026-12-05T06:13:30Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.2s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 5.91kB done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 5/6] COPY src ./src
+#6 CACHED
+
+#7 [api-loadtest 3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [api-loadtest 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 CACHED
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:9667d9eed065aaa1ddae33897d4e76faca86638ed0a5889ab06eeeb99cfeb23a done
+#11 exporting config sha256:4c2167c72a5fefcee5a7a494dcbb6838eac66a7e48a99ab27efd5209284437bf done
+#11 exporting attestation manifest sha256:dccbe672aa80f211a3bebdb50ac7d5ad23dfaf3b5fdda5f5c3cc125aabc0d03f 0.0s done
+#11 exporting manifest list sha256:5b5f2955c7d94d4e4883e1fc1b656382f731f645b20a5e202c9b47fd96bfbc92
+#11 exporting manifest list sha256:5b5f2955c7d94d4e4883e1fc1b656382f731f645b20a5e202c9b47fd96bfbc92 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-db-1  Running
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+api-loadtest THREAD_LIMIT=512
+== health at 10 VUs (ramp 30s, hold 1m)
+== health at 25 VUs (ramp 30s, hold 1m)
+== health at 50 VUs (ramp 30s, hold 1m)
+== health at 100 VUs (ramp 30s, hold 1m)
+== health at 250 VUs (ramp 30s, hold 1m)
+== health at 500 VUs (ramp 30s, hold 1m)
+ALLDONE

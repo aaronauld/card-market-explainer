@@ -6,6 +6,8 @@ Every number below comes from the k6 summaries and server metrics in `loadtest/r
 
 With Claude and Voyage replaced by stubs that sleep for 10.8 s per request (the latency measured in earlier real runs), `/explain` stopped scaling at 50 concurrent users. Throughput flattened at 3.70 requests/s while CPU stayed at about 11%. A py-spy dump showed why: all 40 of Starlette's default worker threads were busy waiting. Making the thread limit configurable and setting it to 512 raised maximum throughput from 3.70 to 22.97 requests/s, and moved the breaking point from 50 to 500 users. At 500 users the server then ran out of memory, and Postgres refused connections because the code opens a new connection per query.
 
+A second fix (2026-12-05) shared a pool of at most 20 Postgres connections across requests. Postgres refusals fell from 402 to 0. The unknown-card endpoint went from about 118 to 544 requests/s, and it stayed under the breaking threshold up to 500 users (p95 1.23 s, 0 errors). At 500 users, `/explain` still runs out of memory.
+
 ## Environment
 
 | | |
@@ -122,8 +124,48 @@ Full per-level tables, with CPU, memory, CPU steal and Postgres connections: run
   - after the stage ended, the API stayed at 1,076 MB, so the memory was being held, not used by in-flight requests
 
   API memory also grew in the baseline (126 MB at 10 VUs to 488 MB at 500). The likely cause is the vector search's query cache (`src/retrieval/vector.py`), which keeps every query's 1024-float vector forever. **This was not profiled.** The thread stacks of 512 threads may also contribute.
-- **Postgres connections.** `card_exists`, `card_label`, `get_prices` and `find_cards` each open a new connection. Postgres refused 90 connections during after-explain at 500 VUs and 402 during after-unknown_card at 500 VUs (`max_connections` = 100). A connection pool would cap and reuse them.
+- **Postgres connections.** `card_exists`, `card_label`, `get_prices` and `find_cards` each open a new connection. Postgres refused 90 connections during after-explain at 500 VUs and 402 during after-unknown_card at 500 VUs (`max_connections` = 100). **Fixed on 2026-12-05 with a connection pool;** see "Second fix" below.
 - **No cancellation.** When k6 gives up after 60 s, the server still finishes the request on a worker thread. In the baseline this left so many queued requests that the server sent no responses from 12:52 to 12:59 UTC. That invalidated the first unknown_card run, which is kept as `results/baseline/unknown_card-contaminated/` and was re-run on a fresh container.
+
+## Second fix: a shared Postgres connection pool (2026-12-05)
+
+**Change:** `src/db.py` adds one `psycopg_pool` pool, holding at most 20 connections (`DB_POOL_SIZE`). `card_exists`, `card_label`, `get_prices`, `find_cards` and the vector search now borrow a connection from it instead of opening their own; the vector search used to share one connection across every thread. The ingest scripts still connect directly.
+
+**Comparison:** the "pool" run (`results/pool/`) is the same `run_all.sh` with `THREAD_LIMIT=512`, on the same server and data, as the "after" run above. The only difference is the pool, and each configuration ran once.
+
+**Explain with an unknown card** (auth plus one database query):
+
+| VUs | After RPS | After p95 s | After errors | Pool RPS | Pool p95 s | Pool errors |
+|---|---|---|---|---|---|---|
+| 10 | 118.42 | 0.12 | 0.00% | 544.00 | 0.03 | 0.00% |
+| 50 | 119.40 | 0.53 | 0.00% | 522.80 | 0.13 | 0.00% |
+| 100 | 113.36 | 0.97 | 0.00% | 529.87 | 0.25 | 0.00% |
+| 250 | 110.93 | 3.88 | 0.00% | 505.47 | 0.63 | 0.00% |
+| 500 | 186.22* | 5.56 | 60.29% | 477.24 | 1.23 | 0.00% |
+
+\* Includes requests that failed quickly.
+
+- **Breaking point:** 250 VUs before; **not reached up to 500 VUs** with the pool (p95 1.23 s, 0 errors).
+- **Postgres refusals ("too many clients"):** 402 during the after run, **0** during the whole pool run.
+- **Postgres CPU** averaged 54–84% of a core before and 10–12% with the pool, so opening connections was what had kept Postgres busy.
+- **The API process now averages 89–103% of one core**, so the next limit for this endpoint is the single uvicorn process (one core).
+- **k6 used 23–28% of a core** on this test, compared with 6–9% before (33% at 500 VUs). That's because it was sending 4.5–4.7 times as many requests.
+
+**`/explain`:**
+
+| VUs | After p95 overhead s | Pool p95 overhead s | After host CPU avg | Pool host CPU avg | After Postgres CPU avg | Pool Postgres CPU avg |
+|---|---|---|---|---|---|---|
+| 100 | 0.05 | 0.03 | 26% | 8% | 20% | 3% |
+| 250 | 0.16 | 0.04 | 63% | 17% | 51% | 6% |
+| 500 | invalid | invalid | 92% | 32% | 72% | 10% |
+
+- **Throughput:** at 250 VUs the pool run reached 23.12 RPS, against 22.97 after. Throughput was already set by the 10.8 s of stubbed time, so the pool mainly cut the CPU each request costs.
+- **At 500 VUs it still fails:** 21.64% errors (577 timeouts, 9 closed connections), against 36.19% after.
+  - Host memory reached 1,814.5 of 1,834 MB.
+  - The kernel's out-of-memory killer killed the API process (uvicorn) at 06:00:39 UTC, while it was using about 1.1 GB.
+  - Latencies from this stage are invalid, as in the after run. The pool doesn't address memory.
+
+**`/health`:** 1,073–1,299 RPS, 0 errors, p95 at most 0.61 s. That's within 7.1% of the after run at every level (largest difference at 50 VUs, 7.1% higher). `/health` doesn't use the database, so no change was expected.
 
 ## Caveats
 
@@ -197,3 +239,4 @@ Each uses only numbers measured above. Say the LLM was stubbed if asked.
 - Load-tested a FastAPI + Postgres/pgvector RAG agent service on AWS EC2 with k6, stubbing the LLM and embedding APIs with latencies taken from production traces; found throughput capped at 3.70 req/s with CPU at ~11%, and used py-spy to trace it to a 40-thread worker pool.
 - Raised the API's worker-thread limit, cutting p95 latency at 100 concurrent users from 27.71 s to 10.85 s (against 10.8 s of stubbed model time) and raising throughput from 3.70 to 22.97 req/s with 0 errors at 250 users.
 - Moved the service's breaking point (p95 overhead > 2 s or > 1% errors) from 50 to 500 concurrent users on a 2-vCPU t4g.small, and identified the next limits from server metrics and logs: memory exhaustion (API at 1,071 MB on a 1.8 GB host) and per-request Postgres connections exceeding `max_connections` (402 refusals).
+- Replaced per-query Postgres connections with a shared 20-connection pool, cutting connection refusals from 402 to 0. On a lookup endpoint, it raised throughput from 118.42 to 544.00 req/s and cut p95 at 500 concurrent users from 5.56 s with 60.29% errors to 1.23 s with 0 errors.
