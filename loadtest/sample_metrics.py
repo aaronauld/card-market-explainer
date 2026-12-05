@@ -45,6 +45,8 @@ def docker_stats():
                          capture_output=True, text=True, check=True).stdout
     for line in out.splitlines():
         row = json.loads(line)
+        if row["CPUPerc"] == "--":   # a container that is starting or stopping, e.g. k6
+            continue
         yield row["Name"], float(row["CPUPerc"].rstrip("%")), to_mb(row["MemUsage"].split(" / ")[0])
 
 
