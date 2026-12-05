@@ -105,3 +105,24 @@ src.generation.claude.Claude = FakeClaude
 src.retrieval.vector.embed = fake_embed
 
 from src.api.main import app  # noqa: E402,F401
+
+
+# Optional memory diagnosis: MOCK_TRACEMALLOC=1 records where Python allocates memory,
+# and GET /debug/memory returns the 15 source lines holding the most live memory.
+# Only in this load-test app; the real API has no such route.
+if os.environ.get("MOCK_TRACEMALLOC") == "1":
+    import tracemalloc
+
+    tracemalloc.start()
+
+    @app.get("/debug/memory")
+    def debug_memory():
+        snapshot = tracemalloc.take_snapshot()
+        top = snapshot.statistics("lineno")[:15]
+        total = sum(stat.size for stat in snapshot.statistics("filename"))
+        return {
+            "fake_claude_calls": next(_request_numbers),  # 3 per finished request
+            "traced_mb": round(total / 1e6, 1),
+            "top": [{"where": str(stat.traceback), "mb": round(stat.size / 1e6, 2),
+                     "blocks": stat.count} for stat in top],
+        }
