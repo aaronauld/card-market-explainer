@@ -1,0 +1,59 @@
+time="2026-12-05T09:12:23Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api-loadtest internal] load build definition from Dockerfile
+#1 transferring dockerfile: 273B done
+#1 DONE 0.0s
+
+#2 [api-loadtest internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.1s
+
+#3 [api-loadtest internal] load .dockerignore
+#3 transferring context: 94B done
+#3 DONE 0.0s
+
+#4 [api-loadtest internal] load build context
+#4 transferring context: 5.91kB done
+#4 DONE 0.0s
+
+#5 [api-loadtest 1/6] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.0s done
+#5 DONE 0.0s
+
+#6 [api-loadtest 5/6] COPY src ./src
+#6 CACHED
+
+#7 [api-loadtest 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [api-loadtest 3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [api-loadtest 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [api-loadtest 6/6] COPY data/events ./data/events
+#10 CACHED
+
+#11 [api-loadtest] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:9667d9eed065aaa1ddae33897d4e76faca86638ed0a5889ab06eeeb99cfeb23a done
+#11 exporting config sha256:4c2167c72a5fefcee5a7a494dcbb6838eac66a7e48a99ab27efd5209284437bf done
+#11 exporting attestation manifest sha256:4da3502a1522fb120fa99f3459c559740cd4f4c9eed0973426a2f3d89e6c62d1 0.0s done
+#11 exporting manifest list sha256:5fa53b4c3fbc3982ee732ab2e58b22bc984da55f435eb12bf3041bbfe1f3c38b
+#11 exporting manifest list sha256:5fa53b4c3fbc3982ee732ab2e58b22bc984da55f435eb12bf3041bbfe1f3c38b 0.0s done
+#11 naming to docker.io/library/app-api-loadtest:latest done
+#11 unpacking to docker.io/library/app-api-loadtest:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [api-loadtest] resolving provenance for metadata file
+#12 DONE 0.0s
+ api-loadtest  Built
+ Container app-api-loadtest-1  Recreate
+ Container app-api-loadtest-1  Recreated
+ Container app-db-1  Starting
+ Container app-db-1  Started
+ Container app-api-loadtest-1  Starting
+ Container app-api-loadtest-1  Started
+== explain at 100 VUs (ramp 30s, hold 20m)
+SOAKDONE

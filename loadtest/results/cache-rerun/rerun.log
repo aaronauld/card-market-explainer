@@ -1,0 +1,5 @@
+ Container app-db-1  Running
+ Container app-api-loadtest-1  Running
+== explain at 250 VUs (ramp 30s, hold 3m)
+== explain at 500 VUs (ramp 30s, hold 3m)
+RERUNDONE

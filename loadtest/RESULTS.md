@@ -8,6 +8,8 @@ With Claude and Voyage replaced by stubs that sleep for 10.8 s per request (the 
 
 A second fix (2026-12-05) shared a pool of at most 20 Postgres connections across requests. Postgres refusals fell from 402 to 0. The unknown-card endpoint went from about 118 to 544 requests/s, and it stayed under the breaking threshold up to 500 users (p95 1.23 s, 0 errors). At 500 users, `/explain` still runs out of memory.
 
+A third fix (also 2026-12-05) limited the vector search's query cache, which tracemalloc showed was holding every query vector forever. In a 20-minute soak at 100 users, API memory went from 151.8 to 1,041.4 MB before the fix and from 140.1 to 148.4 MB after it. `/explain` now handles 500 users with 0 errors at 45.93 requests/s, a p95 of 11.07 s against 10.8 s of stubbed time, and API memory of at most 221 MB.
+
 ## Environment
 
 | | |
@@ -123,7 +125,7 @@ Full per-level tables, with CPU, memory, CPU steal and Postgres connections: run
   - the metrics sampler then got no reading for 257 s, and my SSH connections to the server timed out
   - after the stage ended, the API stayed at 1,076 MB, so the memory was being held, not used by in-flight requests
 
-  API memory also grew in the baseline (126 MB at 10 VUs to 488 MB at 500). The likely cause is the vector search's query cache (`src/retrieval/vector.py`), which keeps every query's 1024-float vector forever. **This was not profiled.** The thread stacks of 512 threads may also contribute.
+  API memory also grew in the baseline (126 MB at 10 VUs to 488 MB at 500). The likely cause was the vector search's query cache (`src/retrieval/vector.py`), which kept every query's 1024-float vector forever. **Confirmed with tracemalloc and fixed on 2026-12-05;** see "Third fix" below.
 - **Postgres connections.** `card_exists`, `card_label`, `get_prices` and `find_cards` each open a new connection. Postgres refused 90 connections during after-explain at 500 VUs and 402 during after-unknown_card at 500 VUs (`max_connections` = 100). **Fixed on 2026-12-05 with a connection pool;** see "Second fix" below.
 - **No cancellation.** When k6 gives up after 60 s, the server still finishes the request on a worker thread. In the baseline this left so many queued requests that the server sent no responses from 12:52 to 12:59 UTC. That invalidated the first unknown_card run, which is kept as `results/baseline/unknown_card-contaminated/` and was re-run on a fresh container.
 
@@ -167,10 +169,48 @@ Full per-level tables, with CPU, memory, CPU steal and Postgres connections: run
 
 **`/health`:** 1,073–1,299 RPS, 0 errors, p95 at most 0.61 s. That's within 7.1% of the after run at every level (largest difference at 50 VUs, 7.1% higher). `/health` doesn't use the database, so no change was expected.
 
+## Third fix: a size limit on the query cache (2026-12-05)
+
+**Change:** `VectorSearch.query_cache` in `src/retrieval/vector.py` used to be a plain dict that kept every query's vector. It is now a least-recently-used cache of at most 500 vectors (about 17 MB), with a lock because the API searches from many threads. The evals still pre-embed their questions with `prepare()` and hit the cache. Hybrid retrieval on the 23 questions with expected documents scored the same as the recorded run (recall@1/3/5 0.48 / 0.67 / 0.74).
+
+**Confirming the cause (tracemalloc, local):** `loadtest/mock_main.py` gained an opt-in `/debug/memory` route (`MOCK_TRACEMALLOC=1`) that lists the source lines holding the most live Python memory. The test was 100 VUs for 3 minutes with 512 threads, on Docker Desktop on Windows (not EC2):
+
+| | Requests | Python memory traced | Held by query vectors | Container memory after the test |
+|---|---|---|---|---|
+| Before | 1,822 | 125.6 MB | 121.82 MB (3,738,722 blocks) | 674.8 MiB |
+| After | 1,839 | 19.9 MB | 16.72 MB (513,002 blocks) | 267.1 MiB |
+
+The vectors are created in the stubbed `fake_embed` (`mock_main.py:51`) and kept alive by the cache. In the before run that is about 67 KB per request, two vectors of 1,024 Python floats. After the fix the count stays near 500 vectors (513,002 blocks ≈ 500 × 1,026). The container figures include tracemalloc's own overhead, so they are only good for comparing the two runs.
+
+**Soak test (EC2, 100 VUs for 20 minutes, `THREAD_LIMIT=512`, tracemalloc off; `results/soak-before/`, `results/soak-after/`):**
+
+| | Requests | Errors | p95 s | API memory at minute 0 → 10 → 20 | Host memory max |
+|---|---|---|---|---|---|
+| Before (pool code) | 11,278 | 0.00% | 10.85 | 151.8 → 606.4 → 1,041.4 MB | 1,617.8 MB |
+| After | 11,274 | 0.00% | 10.86 | 140.1 → 146.9 → 148.4 MB | 740.0 MB |
+
+Before the fix, memory grew by about 45 MB per minute for the whole run, roughly 79 KB per request, with no sign of levelling off. After it, memory grew by 8.3 MB over 20 minutes, most of it in the first 2 minutes.
+
+**Full run (`results/cache/` and `results/cache-rerun/`):** the same `run_all.sh` with `THREAD_LIMIT=512` as the pool run. In the first run the metrics sampler crashed after the 100-VU stage: `docker stats` showed `--` for a k6 container that was shutting down. The sampler now skips such rows, and explain at 250 and 500 VUs was re-run on a fresh container to get server metrics. Both runs are shown here.
+
+| `/explain` VUs | Pool RPS | Pool p95 s | Pool errors | Pool API mem max | Cache RPS | Cache p95 s | Cache errors | Cache API mem max |
+|---|---|---|---|---|---|---|---|---|
+| 100 | 9.27 | 10.83 | 0.00% | 393 MB | 9.27 | 10.83 | 0.00% | 143 MB |
+| 250 | 23.12 | 10.84 | 0.00% | 790 MB | 23.14 / 23.14 | 10.83 / 10.83 | 0.00% / 0.00% | n/a / 172 MB |
+| 500 | 16.41 | invalid (OOM) | 21.64% | 1,128 MB | 45.79 / 45.93 | 11.07 / 11.07 | 0.00% / 0.00% | n/a / 221 MB |
+
+(Cache columns with two values show first run / re-run.)
+
+- **Breaking point:** `/explain` now stays under the threshold at every level up to 500 VUs, with a p95 overhead of 0.27 s at 500. Before this fix it failed at 500.
+- **At 500 VUs (re-run):** host memory peaked at 982.5 of 1,834 MB, host CPU averaged 32%, the API process averaged 44% of a core, and Postgres had at most 26 connections. The kernel logged no new out-of-memory kills, and Postgres logged no "too many clients" refusals.
+- **Throughput at 500 VUs** is 45.93 RPS, about 500 / 10.89 s. So the service now keeps up with the stubbed model time, and the next limit is beyond 500 users on this box.
+- **unknown_card and `/health`:** 479.98–548.82 RPS and 1,072.98–1,292.62 RPS, 0 errors at every level. Both are in line with the pool run; neither path uses the cache.
+
 ## Caveats
 
 - **The LLM and embeddings are stubs.** These numbers measure this service's own capacity around fixed 10.8 s calls. Real throughput would also be limited by Anthropic's rate limits and the real latency spread, and by cost: at the measured $0.050 per agent answer, 22.97 RPS would spend about $1.15 per second.
-- **One run per configuration.**
+- **One run per configuration**, apart from explain at 250 and 500 VUs in the cache run, which ran twice (the throughput figures agree within 0.3%).
+- **The soak test was 20 minutes at 100 VUs**, not hours. It shows that the cache's growth is gone, not that there's no slower leak elsewhere.
 - **k6 ran on the same 2-vCPU server.** It used at most 4% of a core on `/explain` but up to 51% on `/health`.
 - **Burst-credit throttling:** CPU steal was ≤ 0.5% throughout, so no throttling was seen. CloudWatch credit balance was not checked (no AWS CLI credentials).
 - **Run order differed slightly:**
@@ -217,6 +257,15 @@ python3 loadtest/analyze.py loadtest/results/after/unknown_card - 1m
 python3 loadtest/analyze.py loadtest/results/after/health - 1m
 ```
 
+Soak test (20 minutes at 100 VUs) and memory profile:
+
+```bash
+THREAD_LIMIT=512 docker compose -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml up -d api-loadtest
+loadtest/run_stages.sh soak explain 20m "100"
+THREAD_LIMIT=512 MOCK_TRACEMALLOC=1 docker compose -f docker-compose.yml -f loadtest/docker-compose.loadtest.yml up -d api-loadtest
+curl -s localhost:8002/debug/memory
+```
+
 Profile (needs the `SYS_PTRACE` capability, which the compose file adds):
 
 ```bash
@@ -240,3 +289,4 @@ Each uses only numbers measured above. Say the LLM was stubbed if asked.
 - Raised the API's worker-thread limit, cutting p95 latency at 100 concurrent users from 27.71 s to 10.85 s (against 10.8 s of stubbed model time) and raising throughput from 3.70 to 22.97 req/s with 0 errors at 250 users.
 - Moved the service's breaking point (p95 overhead > 2 s or > 1% errors) from 50 to 500 concurrent users on a 2-vCPU t4g.small, and identified the next limits from server metrics and logs: memory exhaustion (API at 1,071 MB on a 1.8 GB host) and per-request Postgres connections exceeding `max_connections` (402 refusals).
 - Replaced per-query Postgres connections with a shared 20-connection pool, cutting connection refusals from 402 to 0. On a lookup endpoint, it raised throughput from 118.42 to 544.00 req/s and cut p95 at 500 concurrent users from 5.56 s with 60.29% errors to 1.23 s with 0 errors.
+- Traced an out-of-memory crash at 500 concurrent users to an unbounded embedding cache using tracemalloc (121.8 MB after 1,822 requests) and replaced it with a 500-entry LRU cache. In a 20-minute soak, API memory growth fell from 889.6 MB to 8.3 MB. The service then handled 500 concurrent users with 0 errors at 45.93 req/s, up from 21.64% errors, with p95 latency of 11.07 s against 10.8 s of stubbed model time.
