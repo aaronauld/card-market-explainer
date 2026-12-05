@@ -1,5 +1,5 @@
 """Price lookups behind one small interface, so the data source can be swapped later."""
-from src.ingest.common import connect, read_env
+from src.db import connection
 from datetime import timedelta
 from statistics import median
 
@@ -10,7 +10,7 @@ def get_prices(card_ids, start, end, condition="good"):
     """Daily prices for the given cards between two dates (inclusive).
     Returns {card_id: [(day, variant, avg_cents, sale_count), ...]}, oldest first."""
     result = {card_id: [] for card_id in card_ids}
-    with connect(read_env()) as conn:
+    with connection() as conn:
         rows = conn.execute(
             "SELECT card_id, day, variant, avg_cents, sale_count FROM prices "
             "WHERE card_id = ANY(%s) AND day BETWEEN %s AND %s "

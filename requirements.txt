@@ -1,4 +1,4 @@
-psycopg[binary]
+psycopg[binary,pool]
 anthropic
 fastapi
 uvicorn

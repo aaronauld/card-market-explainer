@@ -1,7 +1,7 @@
 """Tools the agent can call: the definitions Claude sees, and the code that runs them."""
 from datetime import date
 
-from src.ingest.common import connect, read_env
+from src.db import connection
 from src.prices import price_context
 
 TOOLS = [
@@ -89,7 +89,7 @@ class ToolBox:
         return "\n\n".join(parts)
 
     def find_cards(self, name):
-        with connect(read_env()) as conn:
+        with connection() as conn:
             rows = conn.execute(
                 "SELECT id, name, set_name, local_id FROM cards "
                 "WHERE name ILIKE %s ORDER BY id LIMIT 20",

@@ -2,7 +2,7 @@
 import re
 
 from src.generation.claude import Claude
-from src.ingest.common import connect, read_env
+from src.db import connection
 from src.ingest.events import load_events
 from src.prices import price_context
 from src.tracing import Trace
@@ -21,7 +21,7 @@ CITATION = re.compile(r"\[(\d{4}-\d{2}-\d{2}-[a-z0-9.-]+)\]")
 
 def card_label(card_id):
     """'Avery (Chilling Reign, 187), id swsh6-187' from the cards table."""
-    with connect(read_env()) as conn:
+    with connection() as conn:
         row = conn.execute(
             "SELECT name, set_name, local_id FROM cards WHERE id = %s", (
                 card_id,)

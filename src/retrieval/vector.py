@@ -1,5 +1,6 @@
 """Embedding retrieval: find the chunks closest to a question in pgvector."""
-from src.ingest.common import connect, read_env
+from src.db import connection
+from src.ingest.common import read_env
 from src.retrieval.voyage import embed
 
 
@@ -11,7 +12,6 @@ class VectorSearch:
     def __init__(self, strategy="whole_doc"):
         self.strategy = strategy
         self.env = read_env()
-        self.conn = connect(self.env)
         self.query_cache = {}
 
     def prepare(self, queries):
@@ -26,10 +26,13 @@ class VectorSearch:
             self.query_cache[query] = embed(
                 [query], "query", self.env["VOYAGE_API_KEY"])[0]
         query_vector = self.query_cache[query]
-        rows = self.conn.execute(
-            "SELECT doc_id, min(embedding <=> %s::vector) AS distance "
-            "FROM chunks WHERE strategy = %s "
-            "GROUP BY doc_id ORDER BY distance LIMIT %s",
-            (to_pgvector(query_vector), self.strategy, k),
-        ).fetchall()
+        # Borrow a pooled connection per search, so searches from different requests
+        # can run at the same time instead of queueing on one shared connection.
+        with connection() as conn:
+            rows = conn.execute(
+                "SELECT doc_id, min(embedding <=> %s::vector) AS distance "
+                "FROM chunks WHERE strategy = %s "
+                "GROUP BY doc_id ORDER BY distance LIMIT %s",
+                (to_pgvector(query_vector), self.strategy, k),
+            ).fetchall()
         return [(doc_id, 1 - distance) for doc_id, distance in rows]

@@ -15,7 +15,8 @@ from src.agent.agent import answer_with_agent
 from src.evals.run_retrieval import build_retriever
 from src.generation.claude import Claude, cost
 from src.ingest.events import load_events
-from src.ingest.common import connect, read_env
+from src.db import connection
+from src.ingest.common import read_env
 
 app = FastAPI(title="card-market-explainer")
 
@@ -68,7 +69,7 @@ def record_spend(dollars):
 
 
 def card_exists(card_id):
-    with connect(read_env()) as conn:
+    with connection() as conn:
         row = conn.execute(
             "SELECT 1 FROM cards WHERE id = %s", (card_id,)).fetchone()
     return row is not None
